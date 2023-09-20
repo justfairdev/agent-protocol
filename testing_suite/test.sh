@@ -43,14 +43,16 @@ Running the tests, this might take a while. Please wait...
 
 EOF
 
-newman run https://raw.githubusercontent.com/e2b-dev/agent-protocol/main/testing_suite/contract_tests.json \
--e https://raw.githubusercontent.com/e2b-dev/agent-protocol/main/testing_suite/contract_tests_env.json \
---env-var "env-openapi-json-url=https://raw.githubusercontent.com/e2b-dev/agent-protocol/main/schemas/openapi.json" \
---env-var "env-server=Test server"
+echo "Washington" >> test_output.txt
 
-agent_protocol_contract_testing_results=$?
+newman run https://raw.githubusercontent.com/AI-Engineers-Foundation/agent-protocol/main/testing_suite/agent_protocol_v1.json \
+--env-var "url=$URL"
 
-if [[ $agent_protocol_tests_results -ne 0 ]] || [[ $agent_protocol_contract_testing_results -ne 0 ]]; then
+agent_protocol_tests_results=$?
+
+rm test_output.txt
+
+if [[ $agent_protocol_tests_results -ne 0 ]]; then
     exit 1
 else
     exit 0
